@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SINAG | Creative Technologies, Inc.</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #FFFDF7;
+    color: #10143F;
+}
+
+header {
+    background: #10143F;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #D6A443;
+}
+
+.logo span {
+    color: #FFF4D6;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #FFF4D6;
+    font-size: 14px;
+}
+
+nav a:hover,
+nav a.active {
+    color: #D6A443;
+}
+
+.page {
+    display: none;
+    min-height: 70vh;
+}
+
+.page.active {
+    display: block;
+}
+
+section {
+    padding: 70px 8%;
+}
+
+.hero {
+    background: linear-gradient(120deg, #10143F, #252B62);
+    color: #FFF4D6;
+    padding: 110px 8%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 45px;
+    color: #D6A443;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: auto;
+    color: #FFF4D6;
+}
+
+button {
+    padding: 13px 25px;
+    margin-top: 25px;
+    border: none;
+    background: #D6A443;
+    color: #10143F;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #E8BD68;
+    transform: translateY(-2px);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    color: #10143F;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #777;
+    line-height: 1.6;
+}
+
+.about {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    line-height: 1.9;
+    color: #505050;
+}
+
+.about p {
+    margin-bottom: 20px;
+}
+
+.about-box {
+    background: #FFF4D6;
+    padding: 35px;
+    border-radius: 10px;
+    margin: 25px auto;
+    max-width: 900px;
+}
+
+.jobs-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.job-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    border-top: 4px solid #D6A443;
+}
+
+.job-card h3 {
+    color: #10143F;
+    margin-bottom: 12px;
+}
+
+.job-card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.application {
+    background: #F4F1E8;
+}
+
+form {
+    background: white;
+    max-width: 700px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #10143F;
+    font-size: 14px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.submit-btn {
+    width: 100%;
+}
+
+small {
+    display: block;
+    margin-top: 7px;
+    color: #777;
+}
+
+footer {
+    background: #10143F;
+    color: #FFF4D6;
+    text-align: center;
+    padding: 30px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+footer h3 {
+    color: #D6A443;
+    margin-bottom: 10px;
+}
+
+footer a {
+    color: #FFF4D6;
+    text-decoration: none;
+}
+
+.footer-bottom {
+    margin-top: 20px;
+    border-top: 1px solid #555;
+    padding-top: 15px;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 80px 6%;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    form {
+        padding: 22px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        SINAG <span>Creative Technologies, Inc.</span>
+    </div>
+
+    <nav>
+        <a href="#home" onclick="showPage('home',this)" class="active">Home</a>
+        <a href="#about" onclick="showPage('about',this)">About</a>
+        <a href="#jobs" onclick="showPage('jobs',this)">Careers</a>
+        <a href="#apply" onclick="showPage('apply',this)">Apply Now</a>
+    </nav>
+</header>
+
+<main>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+
+    <section class="hero">
+        <h1>Build Your Future With Us</h1>
+        <p>
+            A Spark of Creativity, A World of Possibilities!
+            Discover opportunities and start your professional
+            journey with Sinag Creative Technologies, Inc.
+        </p>
+        <button onclick="showPageByName('jobs')">
+            Explore Opportunities
+        </button>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <h2>Welcome to SINAG</h2>
+            <p>Where creativity meets opportunity.</p>
+        </div>
+
+        <div class="about">
+            <p>
+                We believe that every great idea begins with a spark.
+                At Sinag Creative Technologies, Inc., we value creativity,
+                innovation, teamwork, and the potential of Filipino talent.
+            </p>
+            <p>
+                Whether you are an experienced professional or a fresh
+                graduate, we encourage you to explore opportunities
+                and grow with us.
+            </p>
+            <button onclick="showPageByName('about')">
+                Learn More About Us
+            </button>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <h2>Start Your Career Journey</h2>
+            <p>Find a role where your skills and ideas can shine.</p>
+        </div>
+
+        <div class="jobs-container">
+            <div class="job-card">
+                <h3>Graphic Design and Branding</h3>
+                <p>Create visual materials, branding designs,
+                logos, and promotional content.</p>
+            </div>
+
+            <div class="job-card">
+                <h3>Video Production</h3>
+                <p>Create and edit videos for advertisements,
+                events, and promotional campaigns.</p>
+            </div>
+
+            <div class="job-card">
+                <h3>Website Development</h3>
+                <p>Help build and maintain websites and improve
+                online experiences.</p>
+            </div>
+        </div>
+
+        <center>
+            <button onclick="showPageByName('jobs')">
+                View All Careers
+            </button>
+        </center>
+    </section>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="about" class="page">
+
+    <section class="hero">
+        <h1>About SINAG</h1>
+        <p>A Filipino-owned creative media and digital technology company.</p>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <h2>Who We Are</h2>
+            <p>Get to know our company.</p>
+        </div>
+
+        <div class="about">
+            <p>
+                Sinag Creative Technologies, Inc. is a Filipino-owned
+                creative media and digital technology company that
+                transforms fresh ideas into meaningful digital solutions.
+            </p>
+
+            <p>
+                We specialize in graphic design and branding,
+                video production, website development, and digital
+                content management. We help businesses, organizations,
+                and individuals strengthen their brands and connect
+                with their audiences through creativity and technology.
+            </p>
+
+            <p>
+                Beyond providing digital services, Sinag is committed
+                to creating opportunities for Filipino talents,
+                especially fresh graduates and first-time job seekers.
+                Through our Fresh Start Program, we welcome qualified
+                applicants with or without work experience and give
+                them opportunities to learn, develop their skills,
+                and grow professionally.
+            </p>
+
+            <p>
+                At Sinag, we believe that every great idea starts
+                with an opportunity, and every talent deserves
+                a chance to shine.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <div class="about-box">
+            <div class="section-title">
+                <h2>Our Vision</h2>
+            </div>
+            <div class="about">
+                <p>
+                    To build a recognized Filipino creative and
+                    technology company that turns fresh ideas
+                    into useful digital solutions and helps local
+                    talent reach its full potential.
+                </p>
+            </div>
+        </div>
+
+        <div class="about-box">
+            <div class="section-title">
+                <h2>Our Mission</h2>
+            </div>
+            <div class="about">
+                <p>
+                    Sinag aims to deliver creative and digital
+                    services that answer the needs of its clients.
+                    It also works to provide a workplace where
+                    employees can share ideas, improve their skills,
+                    and gain experience.
+                </p>
+                <p>
+                    Through training, teamwork, and fair employment
+                    opportunities, the company hopes to support
+                    both its clients and its people.
+                </p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- CAREERS PAGE -->
+<div id="jobs" class="page">
+
+    <section class="hero">
+        <h1>Career Opportunities</h1>
+        <p>
+            Explore our available positions and find the opportunity
+            that matches your skills and interests.
+        </p>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <h2>Available Positions</h2>
+            <p>Be part of our growing creative and technology team.</p>
+        </div>
+
+        <div class="jobs-container">
+
+            <div class="job-card">
+                <h3>Graphic Design and Branding</h3>
+                <p>
+                    Create logos, posters, promotional layouts,
+                    and social media graphics for clients.
+                </p>
+                <button onclick="applyForJob('Graphic Design and Branding')">
+                    Apply Now
+                </button>
+            </div>
+
+            <div class="job-card">
+                <h3>Video Production</h3>
+                <p>
+                    Produce and edit videos for advertisements,
+                    promotional campaigns, and events.
+                </p>
+                <button onclick="applyForJob('Video Production')">
+                    Apply Now
+                </button>
+            </div>
+
+            <div class="job-card">
+                <h3>Website Development</h3>
+                <p>
+                    Build websites and improve the online
+                    experiences of clients.
+                </p>
+                <button onclick="applyForJob('Website Development')">
+                    Apply Now
+                </button>
+            </div>
+
+            <div class="job-card">
+                <h3>Digital Content Management</h3>
+                <p>
+                    Manage online content, prepare content calendars,
+                    and assist with digital campaigns.
+                </p>
+                <button onclick="applyForJob('Digital Content Management')">
+                    Apply Now
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <h2>Fresh Start Program</h2>
+            <p>
+                An opportunity for fresh graduates and first-time job seekers.
+            </p>
+        </div>
+
+        <div class="about">
+            <p>
+                Through our Fresh Start Program, Sinag provides
+                opportunities for qualified individuals who want
+                to gain experience, improve their skills, and begin
+                their professional journey.
+            </p>
+            <button onclick="showPageByName('apply')">
+                Apply to SINAG
+            </button>
+        </div>
+    </section>
+</div>
+
+<!-- APPLY PAGE -->
+<div id="apply" class="page">
+
+    <section class="hero">
+        <h1>Start Your Journey With SINAG</h1>
+        <p>
+            Take the first step toward your future.
+            Submit your application and let your talent shine.
+        </p>
+    </section>
+
+    <section class="application">
+        <div class="section-title">
+            <h2>Job Application Form</h2>
+            <p>Please complete the information below.</p>
+        </div>
+
+        <form id="applicationForm">
+
+            <div class="form-group">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname"
+                placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="contact">Contact Number</label>
+                <input type="tel" id="contact"
+                placeholder="Enter your contact number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="position">Position Applying For</label>
+                <select id="position" required>
+                    <option value="">Select a position</option>
+                    <option>Graphic Design and Branding</option>
+                    <option>Video Production</option>
+                    <option>Website Development</option>
+                    <option>Digital Content Management</option>
+                    <option>Content Writer</option>
+                    <option>Client Support Associate</option>
+                    <option>Administrative Assistant</option>
+                    <option>HR Intern to Employee Trainee</option>
+                    <option>Graphic Design Assistant</option>
+                    <option>Junior Video Editor</option>
+                    <option>Web Development Trainee</option>
+                    <option>Digital Marketing Trainee</option>
+                    <option>Junior Content Assistant</option>
+                    <option>Client Relations Trainee</option>
+                    <option>Administrative Staff Trainee</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="education">Educational Background</label>
+                <input type="text" id="education"
+                placeholder="e.g. College Graduate / Fresh Graduate"
+                required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">
+                    Why should we consider your application?
+                </label>
+                <textarea id="message"
+                placeholder="Write a short introduction about yourself..."
+                required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="resume">Upload Resume (PDF)</label>
+                <input type="file" id="resume"
+                accept=".pdf,application/pdf" required>
+                <small>PDF format only. Maximum file size: 5MB.</small>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                Submit Application
+            </button>
+
+        </form>
+    </section>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-contact">
+        <h3>Contact Us</h3>
+
+        <p>
+            <strong>Email:</strong>
+            <a href="mailto:sinagcreativetechnologiesinc@gmail.com">
+                sinagcreativetechnologiesinc@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            <a href="tel:+639872342345">+63 987 234 2345</a>
+        </p>
+
+        <p>
+            <strong>Address:</strong>
+            Unit 402, Greenfield Tower, Mayflower St.,
+            Brgy. Highway Hills, Mandaluyong City
+        </p>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Sinag Creative Technologies, Inc. All Rights Reserved.</p>
+        <p>Your Career. Your Future. Your Flow.</p>
+    </div>
+</footer>
+
+<script>
+
+// NAVIGATION
+function showPage(pageId, clickedLink) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll("nav a").forEach(link => {
+        link.classList.remove("active");
+    });
+
+    if (clickedLink) {
+        clickedLink.classList.add("active");
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// NAVIGATION BUTTONS
+function showPageByName(pageId) {
+    const links = document.querySelectorAll("nav a");
+    let selectedLink = null;
+
+    links.forEach(link => {
+        if (link.getAttribute("href") === "#" + pageId) {
+            selectedLink = link;
+        }
+    });
+
+    showPage(pageId, selectedLink);
+
+    if (window.location.hash !== "#" + pageId) {
+        window.location.hash = pageId;
+    }
+}
+
+// APPLY FOR SELECTED JOB
+function applyForJob(job) {
+    showPageByName("apply");
+    document.getElementById("position").value = job;
+}
+
+// LOAD PAGE FROM URL
+function loadPageFromURL() {
+    const pageId = window.location.hash.replace("#", "");
+    const validPages = ["home", "about", "jobs", "apply"];
+
+    if (validPages.includes(pageId)) {
+        const links = document.querySelectorAll("nav a");
+        let selectedLink = null;
+
+        links.forEach(link => {
+            if (link.getAttribute("href") === "#" + pageId) {
+                selectedLink = link;
+            }
+        });
+
+        showPage(pageId, selectedLink);
+    }
+}
+
+window.addEventListener("load", loadPageFromURL);
+window.addEventListener("hashchange", loadPageFromURL);
+
+
+const scriptURL = "https://script.google.com/macros/s/AKfycbzBkQhh08fOEy-Iafcra297Xj3dpeqR3DjXvtvu7FeQEevR0t8-iFSISI690pJ2SDxYNg/exec";
+
+document.getElementById("applicationForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const resume = document.getElementById("resume").files[0];
+
+    // CHECK PDF
+    if (!resume || resume.type !== "application/pdf") {
+        alert("Please upload a valid PDF resume.");
+        return;
+    }
+
+    // CHECK FILE SIZE
+    if (resume.size > 5 * 1024 * 1024) {
+        alert("Your resume must not exceed 5MB.");
+        return;
+    }
+
+    
+
+    const formData = {
+        fullname: document.getElementById("fullname").value,
+        email: document.getElementById("email").value,
+        contact: document.getElementById("contact").value,
+        position: document.getElementById("position").value,
+        education: document.getElementById("education").value,
+        message: document.getElementById("message").value
+    };
+
+    const submitBtn = document.getElementById("submitBtn");
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+
+    try {
+        await fetch(scriptURL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(formData)
+        });
+
+        alert("Thank you for applying to SINAG!");
+
+        this.reset();
+
+    } catch (error) {
+        alert("Unable to send your application. Please try again.");
+        console.error(error);
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Application";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
