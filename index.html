@@ -21,7 +21,7 @@ body {
 
 header {
     background: #10143F;
-    padding: 20px 8%;
+    padding: 16px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -30,16 +30,36 @@ header {
     position: sticky;
     top: 0;
     z-index: 100;
+    border-bottom: 1px solid rgba(214, 164, 67, 0.25);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-image {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 2px solid #D6A443;
 }
 
 .logo {
-    font-size: 22px;
+    font-size: 21px;
     font-weight: bold;
     color: #D6A443;
+    line-height: 1.4;
 }
 
 .logo span {
+    display: block;
     color: #FFF4D6;
+    font-size: 13px;
+    font-weight: normal;
 }
 
 nav {
@@ -52,6 +72,7 @@ nav a {
     text-decoration: none;
     color: #FFF4D6;
     font-size: 14px;
+    transition: 0.3s;
 }
 
 nav a:hover,
@@ -77,7 +98,7 @@ nav a.active {
             rgba(16, 20, 63, 0.72),
             rgba(10, 13, 42, 0.84)
         ),
-        url("hahatdog.png");
+        url("habi-bg.jpg");
     background-size: cover, cover;
     background-position: center, center;
     background-repeat: no-repeat, no-repeat;
@@ -95,6 +116,20 @@ section {
     text-align: center;
 }
 
+#apply .hero {
+    background: linear-gradient(180deg, #F4F1E8 0%, #FFFDF7 100%);
+    color: #10143F;
+    border-bottom: 1px solid rgba(16, 20, 63, 0.08);
+}
+
+#apply .hero h1 {
+    color: #10143F;
+}
+
+#apply .hero p {
+    color: #3B4068;
+}
+
 .hero h1 {
     font-size: 45px;
     color: #D6A443;
@@ -106,6 +141,29 @@ section {
     line-height: 1.8;
     max-width: 700px;
     margin: auto;
+    color: #FFF4D6;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.hero-actions button {
+    margin-top: 0;
+}
+
+.btn-secondary {
+    background: rgba(16, 20, 63, 0.78);
+    color: #FFF4D6;
+    border: 1.5px solid #D6A443;
+}
+
+.btn-secondary:hover {
+    background: rgba(214, 164, 67, 0.22);
     color: #FFF4D6;
 }
 
@@ -156,8 +214,20 @@ button:disabled {
     color: #FFF4D6;
 }
 
+#home .about {
+    background: rgba(16, 20, 63, 0.72);
+    border: 1px solid rgba(214, 164, 67, 0.25);
+    border-radius: 12px;
+    padding: 36px 32px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
 .about p {
     margin-bottom: 20px;
+}
+
+#home .about p:last-of-type {
+    margin-bottom: 0;
 }
 
 .about-box {
@@ -180,8 +250,9 @@ button:disabled {
 
 .jobs-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 24px;
+    align-items: stretch;
 }
 
 .job-card {
@@ -190,6 +261,28 @@ button:disabled {
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.07);
     border-top: 4px solid #D6A443;
+    transition: 0.25s;
+    display: flex;
+    flex-direction: column;
+}
+
+.job-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+}
+
+.job-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #8A641A;
+    background: #FFF4D6;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    align-self: flex-start;
 }
 
 .job-card h3 {
@@ -198,6 +291,56 @@ button:disabled {
 }
 
 .job-card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.job-card button {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.careers-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+
+.gallery-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(16,20,63,0.12);
+    border: 1px solid #eee;
+}
+
+.gallery-card img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.gallery-card.structure img {
+    height: 360px;
+    object-fit: contain;
+    background: #eaf1ff;
+}
+
+.gallery-caption {
+    padding: 22px;
+    text-align: center;
+}
+
+.gallery-caption h3 {
+    color: #10143F;
+    margin-bottom: 9px;
+}
+
+.gallery-caption p {
     color: #666;
     font-size: 14px;
     line-height: 1.7;
@@ -290,6 +433,19 @@ footer a {
         text-align: center;
     }
 
+    .brand {
+        justify-content: center;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .logo-image {
+        width: 46px;
+        height: 46px;
+    }
+
     nav {
         justify-content: center;
         gap: 15px;
@@ -320,12 +476,25 @@ footer a {
         padding: 55px 6%;
     }
 
+    #home .about {
+        padding: 24px 18px;
+    }
+
     form {
         padding: 22px;
     }
 
-    .logo {
-        font-size: 18px;
+    .careers-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-card img {
+        height: 240px;
+    }
+
+    .gallery-card.structure img {
+        height: auto;
+        max-height: 520px;
     }
 }
 </style>
@@ -334,8 +503,18 @@ footer a {
 <body>
 
 <header>
-    <div class="logo">
-        SINAG <span>Creative Technologies, Inc.</span>
+    <div class="brand">
+        <img
+            src="logos.jpg"
+            alt="SINAG Logo"
+            class="logo-image"
+            onerror="this.style.display='none'"
+        >
+
+        <div class="logo">
+            SINAG
+            <span>Creative Technologies, Inc.</span>
+        </div>
     </div>
 
     <nav>
@@ -358,9 +537,14 @@ footer a {
             Discover opportunities and start your professional
             journey with Sinag Creative Technologies, Inc.
         </p>
-        <button onclick="showPageByName('jobs')">
-            Explore Opportunities
-        </button>
+        <div class="hero-actions">
+            <button onclick="showPageByName('jobs')">
+                Explore Opportunities
+            </button>
+            <button class="btn-secondary" onclick="showPageByName('apply')">
+                Apply Now
+            </button>
+        </div>
     </section>
 
     <section>
@@ -394,18 +578,21 @@ footer a {
 
         <div class="jobs-container">
             <div class="job-card">
+                <span class="job-tag">Design</span>
                 <h3>Junior graphic designer</h3>
                 <p>Create visual materials, branding designs,
                 logos, and promotional content.</p>
             </div>
 
             <div class="job-card">
+                <span class="job-tag">Media</span>
                 <h3>Video editor</h3>
                 <p>Create and edit videos for advertisements,
                 events, and promotional campaigns.</p>
             </div>
 
             <div class="job-card">
+                <span class="job-tag">Tech</span>
                 <h3>Junior web developer</h3>
                 <p>Help build and maintain websites and improve
                 online experiences.</p>
@@ -513,6 +700,43 @@ footer a {
             Explore our available positions and find the opportunity
             that matches your skills and interests.
         </p>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <h2>Meet the SINAG Team</h2>
+            <p>The people and structure behind our creative ideas.</p>
+        </div>
+
+        <div class="careers-gallery">
+            <article class="gallery-card">
+                <img
+                    src="2.jpg"
+                    alt="SINAG HR Team"
+                >
+                <div class="gallery-caption">
+                    <h3>Our HR Team</h3>
+                    <p>
+                        A collaborative team bringing creativity,
+                        skills, and fresh ideas together.
+                    </p>
+                </div>
+            </article>
+
+            <article class="gallery-card structure">
+                <img
+                    src="organization.jpg"
+                    alt="SINAG Organizational Structure"
+                >
+                <div class="gallery-caption">
+                    <h3>Our Organizational Structure</h3>
+                    <p>
+                        Meet the people and departments working
+                        together to support SINAG's goals.
+                    </p>
+                </div>
+            </article>
+        </div>
     </section>
 
     <section>
