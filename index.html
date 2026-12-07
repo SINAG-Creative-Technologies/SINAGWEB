@@ -106,13 +106,13 @@ nav a.active {
 }
 
 section {
-    padding: 70px 8%;
+    padding: 45px 8%;
     background: transparent;
 }
 
 .hero {
     color: #FFF4D6;
-    padding: 110px 8%;
+    padding: 90px 8% 36px;
     text-align: center;
 }
 
@@ -157,13 +157,13 @@ section {
 }
 
 .btn-secondary {
-    background: transparent;
+    background: rgba(16, 20, 63, 0.78);
     color: #FFF4D6;
-    border: 1px solid #D6A443;
+    border: 1.5px solid #D6A443;
 }
 
 .btn-secondary:hover {
-    background: rgba(214, 164, 67, 0.15);
+    background: rgba(214, 164, 67, 0.22);
     color: #FFF4D6;
 }
 
@@ -192,7 +192,7 @@ button:disabled {
 
 .section-title {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 24px;
 }
 
 .section-title h2 {
@@ -250,8 +250,9 @@ button:disabled {
 
 .jobs-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 24px;
+    align-items: stretch;
 }
 
 .job-card {
@@ -261,6 +262,8 @@ button:disabled {
     box-shadow: 0 4px 15px rgba(0,0,0,0.07);
     border-top: 4px solid #D6A443;
     transition: 0.25s;
+    display: flex;
+    flex-direction: column;
 }
 
 .job-card:hover {
@@ -279,6 +282,7 @@ button:disabled {
     padding: 4px 10px;
     border-radius: 4px;
     margin-bottom: 12px;
+    align-self: flex-start;
 }
 
 .job-card h3 {
@@ -290,6 +294,11 @@ button:disabled {
     color: #666;
     font-size: 14px;
     line-height: 1.7;
+}
+
+.job-card button {
+    margin-top: auto;
+    align-self: flex-start;
 }
 
 .careers-gallery {
@@ -456,7 +465,7 @@ footer a {
     }
 
     .hero {
-        padding: 80px 6%;
+        padding: 64px 6% 28px;
     }
 
     .hero h1 {
@@ -464,7 +473,7 @@ footer a {
     }
 
     section {
-        padding: 55px 6%;
+        padding: 38px 6%;
     }
 
     #home .about {
