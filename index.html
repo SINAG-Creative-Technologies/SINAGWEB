@@ -68,12 +68,28 @@ nav a.active {
     display: block;
 }
 
+#home,
+#about,
+#jobs {
+    background-color: #10143F;
+    background-image:
+        linear-gradient(
+            rgba(16, 20, 63, 0.72),
+            rgba(10, 13, 42, 0.84)
+        ),
+        url("habi-bg.jpg");
+    background-size: cover, cover;
+    background-position: center, center;
+    background-repeat: no-repeat, no-repeat;
+    background-attachment: scroll, fixed;
+}
+
 section {
     padding: 70px 8%;
+    background: transparent;
 }
 
 .hero {
-    background: transparent;
     color: #FFF4D6;
     padding: 110px 8%;
     text-align: center;
@@ -110,6 +126,12 @@ button:hover {
     transform: translateY(-2px);
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
 .section-title {
     text-align: center;
     margin-bottom: 40px;
@@ -117,12 +139,12 @@ button:hover {
 
 .section-title h2 {
     font-size: 30px;
-    color: #10143F;
+    color: #FFF4D6;
     margin-bottom: 12px;
 }
 
 .section-title p {
-    color: #777;
+    color: #FFF4D6;
     line-height: 1.6;
 }
 
@@ -131,7 +153,7 @@ button:hover {
     margin: auto;
     text-align: center;
     line-height: 1.9;
-    color: #505050;
+    color: #FFF4D6;
 }
 
 .about p {
@@ -140,10 +162,20 @@ button:hover {
 
 .about-box {
     background: #FFF4D6;
+    color: #10143F;
     padding: 35px;
     border-radius: 10px;
     margin: 25px auto;
     max-width: 900px;
+}
+
+.about-box .section-title h2,
+.about-box .about {
+    color: #10143F;
+}
+
+.about-box .section-title p {
+    color: #505050;
 }
 
 .jobs-container {
@@ -173,6 +205,14 @@ button:hover {
 
 .application {
     background: #F4F1E8;
+}
+
+.application .section-title h2 {
+    color: #10143F;
+}
+
+.application .section-title p {
+    color: #777;
 }
 
 form {
@@ -244,7 +284,7 @@ footer a {
     padding-top: 15px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
     header {
         flex-direction: column;
         text-align: center;
@@ -257,6 +297,15 @@ footer a {
 
     nav a {
         font-size: 12px;
+    }
+
+    #home,
+    #about,
+    #jobs {
+        background-size: cover, 420px auto;
+        background-repeat: no-repeat, repeat;
+        background-attachment: scroll, scroll;
+        background-position: center, top center;
     }
 
     .hero {
@@ -345,29 +394,29 @@ footer a {
 
         <div class="jobs-container">
             <div class="job-card">
-                <h3>Graphic Design and Branding</h3>
+                <h3>Junior graphic designer</h3>
                 <p>Create visual materials, branding designs,
                 logos, and promotional content.</p>
             </div>
 
             <div class="job-card">
-                <h3>Video Production</h3>
+                <h3>Video editor</h3>
                 <p>Create and edit videos for advertisements,
                 events, and promotional campaigns.</p>
             </div>
 
             <div class="job-card">
-                <h3>Website Development</h3>
+                <h3>Junior web developer</h3>
                 <p>Help build and maintain websites and improve
                 online experiences.</p>
             </div>
         </div>
 
-        <center>
+        <div style="text-align: center;">
             <button onclick="showPageByName('jobs')">
                 View All Careers
             </button>
-        </center>
+        </div>
     </section>
 </div>
 
@@ -475,45 +524,45 @@ footer a {
         <div class="jobs-container">
 
             <div class="job-card">
-                <h3>Graphic Design and Branding</h3>
+                <h3>Junior graphic designer</h3>
                 <p>
                     Create logos, posters, promotional layouts,
                     and social media graphics for clients.
                 </p>
-                <button onclick="applyForJob('Graphic Design and Branding')">
+                <button onclick="applyForJob('Junior graphic designer')">
                     Apply Now
                 </button>
             </div>
 
             <div class="job-card">
-                <h3>Video Production</h3>
+                <h3>Video editor</h3>
                 <p>
                     Produce and edit videos for advertisements,
                     promotional campaigns, and events.
                 </p>
-                <button onclick="applyForJob('Video Production')">
+                <button onclick="applyForJob('Video editor')">
                     Apply Now
                 </button>
             </div>
 
             <div class="job-card">
-                <h3>Website Development</h3>
+                <h3>Junior web developer</h3>
                 <p>
                     Build websites and improve the online
                     experiences of clients.
                 </p>
-                <button onclick="applyForJob('Website Development')">
+                <button onclick="applyForJob('Junior web developer')">
                     Apply Now
                 </button>
             </div>
 
             <div class="job-card">
-                <h3>Digital Content Management</h3>
+                <h3>Digital marketing associate</h3>
                 <p>
                     Manage online content, prepare content calendars,
                     and assist with digital campaigns.
                 </p>
-                <button onclick="applyForJob('Digital Content Management')">
+                <button onclick="applyForJob('Digital marketing associate')">
                     Apply Now
                 </button>
             </div>
@@ -580,18 +629,18 @@ footer a {
                 placeholder="Enter your contact number" required>
             </div>
 
-          <div class="form-group">
+            <div class="form-group">
                 <label for="position">Position Applying For</label>
                 <select id="position" required>
                     <option value="">Select a position</option>
-                    <option>HR assistant</option>
-                    <option>Junior graphic designer</option>
-                    <option>Video editor</option>
-                    <option>Junior web developer</option>
-                    <option>Digital marketing associate</option>
-                    <option>Content writer</option>
-                    <option>Client support associate</option>
-                    <option>Administrative assistant</option>
+                    <option value="HR assistant">HR assistant</option>
+                    <option value="Junior graphic designer">Junior graphic designer</option>
+                    <option value="Video editor">Video editor</option>
+                    <option value="Junior web developer">Junior web developer</option>
+                    <option value="Digital marketing associate">Digital marketing associate</option>
+                    <option value="Content writer">Content writer</option>
+                    <option value="Client support associate">Client support associate</option>
+                    <option value="Administrative assistant">Administrative assistant</option>
                 </select>
             </div>
 
@@ -733,21 +782,22 @@ document.getElementById("applicationForm")
 
     event.preventDefault();
 
-    const resume = document.getElementById("resume").files[0];
+    const resumeInput = document.getElementById("resume");
+    const resume = resumeInput.files[0];
 
     // CHECK PDF
     if (!resume || resume.type !== "application/pdf") {
         alert("Please upload a valid PDF resume.");
+        resumeInput.value = "";
         return;
     }
 
     // CHECK FILE SIZE
     if (resume.size > 5 * 1024 * 1024) {
         alert("Your resume must not exceed 5MB.");
+        resumeInput.value = "";
         return;
     }
-
-    
 
     const formData = {
         fullname: document.getElementById("fullname").value,
